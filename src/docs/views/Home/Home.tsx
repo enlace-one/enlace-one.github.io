@@ -76,7 +76,7 @@ function Home() {
         setActiveDocURL(currentFile);
         }
 
-    }, [flatFileTree])
+    }, [activeDocURL, flatFileTree])
 
 
     return <>

@@ -55,7 +55,7 @@ export default function Portfolio() {
   return (
     <>
         
-      <ProductList is_portfolio={true} header={header} description=" Welcome! While this portfolio is generally kept anonymous, the link 
+      <ProductList header={header} description=" Welcome! While this portfolio is generally kept anonymous, the link 
         you used was authenticated via a salted hash so you can verify the 
         owner of this site. "/>
       {/* Your portfolio content */}

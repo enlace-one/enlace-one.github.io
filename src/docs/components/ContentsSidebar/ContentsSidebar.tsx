@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import styles from './ContentsSidebar.module.css';
 
@@ -18,7 +18,7 @@ const ContentsSidebar: React.FC<ContentsSidebarProps> = ({ parentElement, active
   const [tocItems, setTocItems] = useState<TOCItem[]>([]);
   const location = useLocation();
 
-  const updateToc = () => {
+  const updateToc = useCallback(() => {
     if (!parentElement) {
       setTocItems([]);
       return;
@@ -55,7 +55,7 @@ const ContentsSidebar: React.FC<ContentsSidebarProps> = ({ parentElement, active
       });
     });
     setTocItems(newTocItems);
-  }
+  }, [parentElement]);
 
   // Generate TOC items from headings
   useEffect(() => {
@@ -66,7 +66,7 @@ const ContentsSidebar: React.FC<ContentsSidebarProps> = ({ parentElement, active
   }
 
     
-  }, [parentElement, activeDocURL, markdownRendered]);
+  }, [activeDocURL, markdownRendered, updateToc]);
 
   // Handle initial hash on page load or hash change
   useEffect(() => {

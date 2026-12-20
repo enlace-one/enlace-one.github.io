@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { DOCS_GITHUB_ROOT_FOLDER } from '../../../common/constants';
 import styles from './DocsSidebar.module.css'; // <--- import your modular CSS here
 import {FileNode } from "../../types"
@@ -52,10 +52,17 @@ interface DocsSidebarProps {
   fileTree: FileNode[];
 }
 
+interface GitHubContentEntry {
+  name: string;
+  type: 'file' | 'dir';
+  path: string;
+  download_url?: string;
+}
+
 
 const DocsSidebar: React.FC<DocsSidebarProps> = ({ setActiveDocURL, fileTree, setFileTree}) => {
 
-  const fetchDirectory = async (url = DOCS_GITHUB_ROOT_FOLDER): Promise<FileNode[]> => {
+  const fetchDirectory = useCallback(async (url = DOCS_GITHUB_ROOT_FOLDER): Promise<FileNode[]> => {
     try {
       const response = await fetch(url);
 
@@ -65,7 +72,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ setActiveDocURL, fileTree, se
         throw new Error('Failed to fetch directory');
       }
 
-      const data: any[] = await response.json();
+      const data: GitHubContentEntry[] = await response.json();
 
       const nodes: FileNode[] = await Promise.all(
         data
@@ -100,7 +107,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ setActiveDocURL, fileTree, se
       console.error('Error fetching directory:', error, 'for', url);
       return [];
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchDirectory().then((tree) => {
@@ -114,7 +121,7 @@ const DocsSidebar: React.FC<DocsSidebarProps> = ({ setActiveDocURL, fileTree, se
         )
       );
     });
-  }, []);
+  }, [fetchDirectory, setFileTree]);
 
   const handleSelectFile = (downloadUrl: string) => {
     setActiveDocURL(downloadUrl);
