@@ -1,4 +1,4 @@
-import styles from "./productList.module.css";
+import styles from "./ProductList.module.css";
 // import pageNotesImage from "../../../assets/product_images/page-notes-sidepanel-example.png";
 // import pageNotesClipBoxImageSmall from "../../../assets/product_images/page-notes-clipbox-example-small.png";
 
